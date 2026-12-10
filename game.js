@@ -12,32 +12,32 @@ const background = "c";
 let currentlevel = 0; 
 let music = null; 
 
-onInput("w", () => {
+window.onInput("w", () => {
    if (currentlevel !== 1) return;
-   const p = getFirst(player);
+   const p = window.getFirst(player);
    if (p) p.y -= 1; 
 });
 
-onInput("a", () => {
+window.onInput("a", () => {
    if (currentlevel !== 1) return;
-   const p = getFirst(player);
+   const p = window.getFirst(player);
    if (p) p.x -= 1;  
 });
 
-onInput("d", () => {
+window.onInput("d", () => {
  if (currentlevel !== 1) return;
-  const p = getFirst(player);
+  const p = window.getFirst(player);
   if (p) p.x += 1;  
 });
 
-onInput("s", () => {
+window.onInput("s", () => {
    if (currentlevel !== 1) return; 
-   const p = getFirst(player); 
+   const p = window.getFirst(player); 
    if (p) p.y += 1;  
 });
 
 const levels = [
-  map`
+  window.map`
 ..........
 ..........
 ..........
@@ -46,14 +46,14 @@ const levels = [
 ..........
 ..........
 ..........`, 
-  map`
+  window.map`
 ..p.
 .f..
 ..g.
 ...k
 h...
 .d..` , 
-  map`
+  window.map`
 ................
 ................
 ................
@@ -64,8 +64,8 @@ h...
 ................` 
 ];
 
-setLegend(
-  [player, bitmap`
+window.setLegend(
+  [player, window.bitmap`
 2222222222222222
 2222222022222222
 2222220202222222
@@ -82,7 +82,7 @@ setLegend(
 2222222222222222
 2222222222222222
 2222222222222222`],
-  [guard1, bitmap`
+  [guard1, window.bitmap`
 2222222222222222
 2222222222222222
 2222222252222222
@@ -99,7 +99,7 @@ setLegend(
 2222222222222222
 2222222222222222
 2222222222222222`],
-  [ door, bitmap `
+  [ door, window.bitmap `
 2222222222222222
 2222222222222222
 2222222222222222
@@ -116,7 +116,7 @@ setLegend(
 2222222222222222
 222CCCCCCCCC2222
 222CCCCCCCCC2222`],
-  [startbackground, bitmap `
+  [startbackground, window.bitmap `
 0000000000000000
 0000000000000000
 0000000000000000
@@ -133,7 +133,7 @@ setLegend(
 0000000000000000
 0000000000000000
 0000000000000000`],
-  [background, bitmap `
+  [background, window.bitmap `
 2222222222222222
 2222222222222222
 2222222222222222
@@ -150,7 +150,7 @@ setLegend(
 2222222222222222
 2222222222222222
 2222222222222222`],
-  [guard2, bitmap`
+  [guard2, window.bitmap`
 2222222222222222
 2222222222222222
 2222222252222222
@@ -167,7 +167,7 @@ setLegend(
 2222222222222222
 2222222222222222
 2222222222222222`],
-  [guard3, bitmap`
+  [guard3, window.bitmap`
 2222222222222222
 2222222222222222
 2222222252222222
@@ -184,7 +184,7 @@ setLegend(
 2222222222222222
 2222222222222222
 2222222222222222`],
-  [guard4, bitmap`
+  [guard4, window.bitmap`
 2222222222222222
 2222222222222222
 2222222252222222
@@ -203,7 +203,7 @@ setLegend(
 2222222222222222`]
 );
 
-const backgroundMusic = tune`
+const backgroundMusic = window.tune`
 227.27272727272728,
 227.27272727272728: C4~227.27272727272728 + B4^227.27272727272728,
 227.27272727272728: D5^227.27272727272728 + G4~227.27272727272728 + E5~227.27272727272728,
@@ -237,43 +237,43 @@ const backgroundMusic = tune`
 227.27272727272728: E4~227.27272727272728 + B4~227.27272727272728 + D4~227.27272727272728,
 227.27272727272728: D4~227.27272727272728`;
 
-onInput("i", () => {
-  clearText();
+window.onInput("i", () => {
+  window.clearText();
   if (music) music.end();                      
-  music = playTune(backgroundMusic, Infinity); 
+  music = window.playTune(backgroundMusic, Infinity); 
   currentlevel = 1;
   resetGuards();                               
-  setMap(levels[1]);
-  setBackground(background);                   
+  window.setMap(levels[1]);
+  window.setBackground(background);                   
 });
 
 function movetostart() {
-  setMap(levels[0]);
-  setBackground(startbackground); 
+  window.setMap(levels[0]);
+  window.setBackground(startbackground); 
 
-  addText("Welcome to", { x: 4, y: 4, color: color`9` });
-  addText("Past The Patrol!", { x: 2, y: 6, color: color`9` });
-  addText("To start, press i", { x: 2, y: 9, color: color`2` });
-  addText("For help, press j", { x: 2, y: 12, color: color`2` });
+  window.addText("Welcome to", { x: 4, y: 4, color: window.color`9` });
+  window.addText("Past The Patrol!", { x: 2, y: 6, color: window.color`9` });
+  window.addText("To start, press i", { x: 2, y: 9, color: window.color`2` });
+  window.addText("For help, press j", { x: 2, y: 12, color: window.color`2` });
 }
  
 movetostart();
 
-onInput("j", () => {
-  clearText();
+window.onInput("j", () => {
+  window.clearText();
   if (music) music.end();          
   music = null;                    
-  setMap(levels[0]);
-  setBackground(startbackground);  
+  window.setMap(levels[0]);
+  window.setBackground(startbackground);  
   currentlevel = 0;
   
-  addText("Dodge the guards", { x: 2, y: 2, color: color`2` });
-  addText("to reach the door", { x: 2, y: 4, color: color`2` });
-  addText("w: move up", { x: 2, y: 6, color: color`2` });
-  addText("s: move down", { x: 2, y: 8, color: color`2` });
-  addText("a: move left", { x: 2, y: 10, color: color`2` });
-  addText("d: move right", { x: 2, y: 12, color: color`2` });
-  addText("Press i to start", { x: 2, y: 14, color: color`2` });
+  window.addText("Dodge the guards", { x: 2, y: 2, color: window.color`2` });
+  window.addText("to reach the door", { x: 2, y: 4, color: window.color`2` });
+  window.addText("w: move up", { x: 2, y: 6, color: window.color`2` });
+  window.addText("s: move down", { x: 2, y: 8, color: window.color`2` });
+  window.addText("a: move left", { x: 2, y: 10, color: window.color`2` });
+  window.addText("d: move right", { x: 2, y: 12, color: window.color`2` });
+  window.addText("Press i to start", { x: 2, y: 14, color: window.color`2` });
 });
 
 let dir = 1;          
@@ -293,7 +293,7 @@ function resetGuards() {
 
 setInterval(() => {
   if (currentlevel !== 1) return;  
-  const f = getFirst(guard1);      
+  const f = window.getFirst(guard1);      
   if (!f) return;                  
   f.x += dir;                      
   steps -= 1;                      
@@ -311,7 +311,7 @@ setInterval(() => {
 
 setInterval(() => {
   if (currentlevel !== 1) return;  
-  const g = getFirst(guard2);      
+  const g = window.getFirst(guard2);      
   if (!g) return;                  
   g.x += dir2;                     
   steps2 -= 1;                      
@@ -332,7 +332,7 @@ let steps3 = 3;
 
 setInterval(() => {                 
   if (currentlevel !== 1) return;    
-  const h = getFirst(guard3);        
+  const h = window.getFirst(guard3);        
   if (!h) return;                    
   h.x += dir3;                       
   steps3 -= 1;                       
@@ -347,7 +347,7 @@ let steps4 = 3;
 
 setInterval(() => {                 
   if (currentlevel !== 1) return;    
-  const k = getFirst(guard4);        
+  const k = window.getFirst(guard4);        
   if (!k) return;                    
   k.x += dir4;                       
   steps4 -= 1;                       
@@ -361,32 +361,32 @@ setInterval(() => {
   if (currentlevel !== 1) return; 
 
   const guardcaught =
-    tilesWith(player, guard1).length > 0 || 
-    tilesWith(player, guard2).length > 0 || 
-    tilesWith(player, guard3).length > 0 ||
-    tilesWith(player, guard4).length > 0;
+    window.tilesWith(player, guard1).length > 0 || 
+    window.tilesWith(player, guard2).length > 0 || 
+    window.tilesWith(player, guard3).length > 0 ||
+    window.tilesWith(player, guard4).length > 0;
 
   if (guardcaught) {
-    setMap(levels[2]);
-    setBackground(startbackground); 
+    window.setMap(levels[2]);
+    window.setBackground(startbackground); 
     currentlevel = 2;
-    addText("You Lose!", { x: 6, y: 4, color: color`9` });
-    addText("To start again,", { x: 3, y: 8, color: color`9` });
-    addText("press i", { x: 6, y: 10, color: color`9` });
+    window.addText("You Lose!", { x: 6, y: 4, color: window.color`9` });
+    window.addText("To start again,", { x: 3, y: 8, color: window.color`9` });
+    window.addText("press i", { x: 6, y: 10, color: window.color`9` });
   }
 }, 100);
 
-afterInput(() => {
+window.afterInput(() => {
   if (currentlevel !== 1) return;                 
-  if (tilesWith(player, door).length > 0) {      
-    setMap(levels[2]);
-    setBackground(startbackground);               
-    addText("You win!", { x: 6, y: 4, color: color`4` });
-    addText("If you want to ", { x: 4, y: 6, color: color`4` });
-    addText("play again ", { x: 4, y: 8, color: color`4` });    
-    addText("Press i ", { x: 6, y: 12, color: color`4` });
+  if (window.tilesWith(player, door).length > 0) {      
+    window.setMap(levels[2]);
+    window.setBackground(startbackground);               
+    window.addText("You win!", { x: 6, y: 4, color: window.color`4` });
+    window.addText("If you want to ", { x: 4, y: 6, color: window.color`4` });
+    window.addText("play again ", { x: 4, y: 8, color: window.color`4` });    
+    window.addText("Press i ", { x: 6, y: 12, color: window.color`4` });
     currentlevel = 2;                            
   }
 });
 
-setMap(levels[0]);
+window.setMap(levels[0]);
