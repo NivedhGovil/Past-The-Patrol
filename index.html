@@ -27,36 +27,9 @@
     const canvas = document.getElementById("game");
     const game = webEngine(canvas);
 
-    // Map all Sprig functions globally
-    window.setLegend = game.api.setLegend;
-    window.setBackground = game.api.setBackground;
-    window.setMap = game.api.setMap;
-    window.setSolids = game.api.setSolids;
-    window.setPushables = game.api.setPushables;
-    window.onInput = game.api.onInput;
-    window.afterInput = game.api.afterInput;
-    window.getFirst = game.api.getFirst;
-    window.getAll = game.api.getAll;
-    window.getTile = game.api.getTile;
-    window.tilesWith = game.api.tilesWith;
-    window.addSprite = game.api.addSprite;
-    window.clearTile = game.api.clearTile;
-    window.addText = game.api.addText;
-    window.clearText = game.api.clearText;
-    window.playTune = game.api.playTune;
-    window.bitmap = game.api.bitmap;
-    window.map = game.api.map;
-    window.tune = game.api.tune;
-    window.color = game.api.color;
-    window.width = game.api.width;
-    window.height = game.api.height;
-
-    // Dispatch a custom event or let a standard script load next
-    window.__sprigReady = true;
-    window.dispatchEvent(new Event('sprigReady'));
+    // Import your game and pass the Sprig engine API into it
+    import { initGame } from "./game.js";
+    initGame(game.api);
   </script>
-
-  <!-- Load game.js as a normal script so window properties are already ready -->
-  <script src="game.js"></script>
 </body>
 </html>
