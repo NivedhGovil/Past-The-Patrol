@@ -21,15 +21,15 @@
 </head>
 <body>
   <canvas id="game"></canvas>
-<script type="module">
-  import { webEngine } from "https://esm.sh/sprig/web";
+  <script type="module">
+    import { webEngine } from "https://esm.sh/sprig/web";
 
-  const canvas = document.getElementById("game");
-  const game = webEngine(canvas);
+    const canvas = document.getElementById("game");
+    const game = webEngine(canvas);
 
-  // Import your game function and pass the engine API into it
-  import { initGame } from "./game.js";
-  initGame(game.api);
-</script>
+    // Import your game and pass the Sprig engine API into it
+    import { initGame } from "./game.js";
+    initGame(game.api);
+  </script>
 </body>
 </html>
