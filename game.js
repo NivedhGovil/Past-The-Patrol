@@ -281,7 +281,9 @@ h...
     addText("a: move left", { x: 2, y: 10, color: color`2` });
     addText("d: move right", { x: 2, y: 12, color: color`2` });
     addText("Press i to start", { x: 2, y: 14, color: color`2` });
+    addText("Press m to stop music", { x: 2, y: 16, color: color`2` });
   });
+  
 
   let dir = 1;          
   let steps = 2;      
