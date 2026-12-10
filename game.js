@@ -479,3 +479,7 @@ afterInput(() => {
     currentlevel = 2                            
   }
 })
+
+
+setMap(levels[0]);
+
