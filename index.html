@@ -27,7 +27,7 @@
     const canvas = document.getElementById("game");
     const game = webEngine(canvas);
 
-    // Make all Sprig functions global so game.js can use them directly
+    // Map all engine functions to global window scope
     window.setLegend = game.api.setLegend;
     window.setBackground = game.api.setBackground;
     window.setMap = game.api.setMap;
@@ -51,7 +51,6 @@
     window.width = game.api.width;
     window.height = game.api.height;
 
-    // Load game.js
     import "./game.js";
   </script>
 </body>
