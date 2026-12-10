@@ -287,7 +287,7 @@ h...
 
 let musicPlaying = true;
 
-  onInput("m", () => {
+ onInput("m", () => {
     if (musicPlaying === true) {
       if (music) music.end();
       music = null;
