@@ -299,6 +299,7 @@ h...
     addText("Past The Patrol!", { x: 2, y: 6, color: color`9` });
     addText("To start, press i", { x: 2, y: 9, color: color`2` });
     addText("For help, press j", { x: 2, y: 12, color: color`2` });
+    addText("Built by: Nivedh Govil", { x: 2, y: 14, color: color`2` });
   }
    
   movetostart();
