@@ -283,6 +283,20 @@ h...
     addText("Press i to start", { x: 2, y: 13, color: color`2` });
     addText("m to stop music", { x: 2, y: 15, color: color`2` });
   });
+ 
+
+let musicPlaying = true;
+
+  onInput("m", () => {
+    if (musicPlaying === true) {
+      if (music) music.end();
+      music = null;
+      musicPlaying = false;
+    } else {
+      music = playTune(backgroundMusic, Infinity); 
+      musicPlaying = true; 
+    }
+  });
   
 
   let dir = 1;          
