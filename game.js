@@ -8,6 +8,16 @@
 
 
 */
+
+export function initGame(api) {
+  const {
+    setLegend, setBackground, setMap, setSolids, setPushables,
+    onInput, afterInput, getFirst, getAll, getTile, tilesWith,
+    addSprite, clearTile, addText, clearText, playTune,
+    bitmap, map, tune, color, width, height
+  } = api;
+
+   
 const player = "p";
 const guard1 = "f";
 const guard2 = "g";
