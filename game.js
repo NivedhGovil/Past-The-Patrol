@@ -18,6 +18,29 @@ export function initGame(api) {
 
   let currentlevel = 0; 
   let music = null; 
+  let musicPlaying = true;
+
+  // Guard movement state variables defined before resetGuards
+  let dir = 1;          
+  let steps = 2;      
+  let firstStretch = true;  
+
+  let dir2 = 1;          
+  let steps2 = 1;     
+  let firstStretch2 = true;  
+
+  let dir3 = 1;    
+  let steps3 = 3;  
+
+  let dir4 = -1;   
+  let steps4 = 3;  
+
+  function resetGuards() {                    
+    dir = 1; steps = 2; firstStretch = true;   
+    dir2 = 1; steps2 = 1; firstStretch2 = true; 
+    dir3 = 1; steps3 = 3;                      
+    dir4 = -1; steps4 = 3;                     
+  }
 
   onInput("w", () => {
      if (currentlevel !== 1) return;
@@ -41,6 +64,18 @@ export function initGame(api) {
      if (currentlevel !== 1) return; 
      const p = getFirst(player); 
      if (p) p.y += 1;  
+  });
+
+  // Music toggle using valid Sprig input key "l"
+  onInput("l", () => {
+    if (musicPlaying === true) {
+      if (music) music.end();
+      music = null;
+      musicPlaying = false;
+    } else {
+      music = playTune(backgroundMusic, Infinity); 
+      musicPlaying = true; 
+    }
   });
 
   const levels = [
@@ -247,7 +282,9 @@ h...
   onInput("i", () => {
     clearText();
     if (music) music.end();                      
-    music = playTune(backgroundMusic, Infinity); 
+    if (musicPlaying) {
+      music = playTune(backgroundMusic, Infinity); 
+    }
     currentlevel = 1;
     resetGuards();                               
     setMap(levels[1]);
@@ -281,38 +318,8 @@ h...
     addText("a: move left", { x: 2, y: 9, color: color`2` });
     addText("d: move right", { x: 2, y: 11, color: color`2` });
     addText("Press i to start", { x: 2, y: 13, color: color`2` });
-    addText("m to stop music", { x: 2, y: 15, color: color`2` });
+    addText("l to toggle music", { x: 2, y: 15, color: color`2` });
   });
- 
-
-let musicPlaying = true;
-
- onInput("m", () => {
-    if (musicPlaying === true) {
-      if (music) music.end();
-      music = null;
-      musicPlaying = false;
-    } else {
-      music = playTune(backgroundMusic, Infinity); 
-      musicPlaying = true; 
-    }
-  });
-  
-
-  let dir = 1;          
-  let steps = 2;      
-  let firstStretch = true;  
-
-  let dir2 = 1;          
-  let steps2 = 1;     
-  let firstStretch2 = true;  
-
-  function resetGuards() {                    
-    dir = 1; steps = 2; firstStretch = true;   
-    dir2 = 1; steps2 = 1; firstStretch2 = true; 
-    dir3 = 1; steps3 = 3;                      
-    dir4 = -1; steps4 = 3;                     
-  }                                
 
   setInterval(() => {
     if (currentlevel !== 1) return;  
@@ -350,9 +357,6 @@ let musicPlaying = true;
     }
   }, 450);                          
 
-  let dir3 = 1;    
-  let steps3 = 3;  
-
   setInterval(() => {                 
     if (currentlevel !== 1) return;    
     const h = getFirst(guard3);        
@@ -364,9 +368,6 @@ let musicPlaying = true;
       steps3 = 3;                      
     }
   }, 450);                            
-
-  let dir4 = -1;   
-  let steps4 = 3;  
 
   setInterval(() => {                 
     if (currentlevel !== 1) return;    
