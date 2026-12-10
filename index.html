@@ -22,14 +22,37 @@
 <body>
   <canvas id="game"></canvas>
   <script type="module">
-    import { webEngine } from "https://esm.sh/sprig/web";
+    import { webEngine } from "https://esm.sh/sprig@1/web";
 
     const canvas = document.getElementById("game");
     const game = webEngine(canvas);
 
-    // Import your game and pass the Sprig engine API into it
-    import { initGame } from "./game.js";
-    initGame(game.api);
+    // Make all Sprig API functions global so game.js can use them directly
+    window.setLegend = game.api.setLegend;
+    window.setBackground = game.api.setBackground;
+    window.setMap = game.api.setMap;
+    window.setSolids = game.api.setSolids;
+    window.setPushables = game.api.setPushables;
+    window.onInput = game.api.onInput;
+    window.afterInput = game.api.afterInput;
+    window.getFirst = game.api.getFirst;
+    window.getAll = game.api.getAll;
+    window.getTile = game.api.getTile;
+    window.tilesWith = game.api.tilesWith;
+    window.addSprite = game.api.addSprite;
+    window.clearTile = game.api.clearTile;
+    window.addText = game.api.addText;
+    window.clearText = game.api.clearText;
+    window.playTune = game.api.playTune;
+    window.bitmap = game.api.bitmap;
+    window.map = game.api.map;
+    window.tune = game.api.tune;
+    window.color = game.api.color;
+    window.width = game.api.width;
+    window.height = game.api.height;
+
+    // Load game.js as a side-effect module
+    import "./game.js";
   </script>
 </body>
 </html>
