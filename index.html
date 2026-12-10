@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Past the Patrol</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    canvas {
+      width: 640px;
+      height: 512px;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <script type="module">
+    import { webEngine } from "https://esm.sh/sprig/web";
+
+    const canvas = document.getElementById("game");
+    const game = webEngine(canvas);
+
+    // Destructure Sprig's built-in functions into scope
+    const {
+      setLegend, setBackground, setMap, setSolids, setPushables,
+      onInput, afterInput, getFirst, getAll, getTile, tilesWith,
+      addSprite, clearTile, addText, clearText, playTune,
+      bitmap, map, tune, color, width, height
+    } = game.api;
+
+    // Load your exported game code
+    import "./game.js";
+  </script>
+</body>
+</html>
