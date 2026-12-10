@@ -274,14 +274,14 @@ h...
     setBackground(startbackground);  
     currentlevel = 0;
     
-    addText("Dodge the guards", { x: 2, y: 2, color: color`2` });
-    addText("to reach the door", { x: 2, y: 4, color: color`2` });
-    addText("w: move up", { x: 2, y: 6, color: color`2` });
-    addText("s: move down", { x: 2, y: 8, color: color`2` });
-    addText("a: move left", { x: 2, y: 10, color: color`2` });
-    addText("d: move right", { x: 2, y: 12, color: color`2` });
-    addText("Press i to start", { x: 2, y: 14, color: color`2` });
-    addText("Press m to stop music", { x: 2, y: 16, color: color`2` });
+    addText("Dodge the guards", { x: 2, y: 1, color: color`2` });
+    addText("to reach the door", { x: 2, y: 3, color: color`2` });
+    addText("w: move up", { x: 2, y: 5, color: color`2` });
+    addText("s: move down", { x: 2, y: 7, color: color`2` });
+    addText("a: move left", { x: 2, y: 9, color: color`2` });
+    addText("d: move right", { x: 2, y: 11, color: color`2` });
+    addText("Press i to start", { x: 2, y: 13, color: color`2` });
+    addText("Press m to stop music", { x: 2, y: 15, color: color`2` });
   });
   
 
