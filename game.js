@@ -281,7 +281,7 @@ h...
     addText("a: move left", { x: 2, y: 9, color: color`2` });
     addText("d: move right", { x: 2, y: 11, color: color`2` });
     addText("Press i to start", { x: 2, y: 13, color: color`2` });
-    addText("Press m to stop music", { x: 2, y: 15, color: color`2` });
+    addText("m to stop music", { x: 2, y: 15, color: color`2` });
   });
   
 
