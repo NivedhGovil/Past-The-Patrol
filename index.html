@@ -21,22 +21,15 @@
 </head>
 <body>
   <canvas id="game"></canvas>
-  <script type="module">
-    import { webEngine } from "https://esm.sh/sprig/web";
+<script type="module">
+  import { webEngine } from "https://esm.sh/sprig/web";
 
-    const canvas = document.getElementById("game");
-    const game = webEngine(canvas);
+  const canvas = document.getElementById("game");
+  const game = webEngine(canvas);
 
-    // Destructure Sprig's built-in functions into scope
-    const {
-      setLegend, setBackground, setMap, setSolids, setPushables,
-      onInput, afterInput, getFirst, getAll, getTile, tilesWith,
-      addSprite, clearTile, addText, clearText, playTune,
-      bitmap, map, tune, color, width, height
-    } = game.api;
-
-    // Load your exported game code
-    import "./game.js";
-  </script>
+  // Import your game function and pass the engine API into it
+  import { initGame } from "./game.js";
+  initGame(game.api);
+</script>
 </body>
 </html>
