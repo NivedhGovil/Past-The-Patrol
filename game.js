@@ -1,3 +1,11 @@
+export function initGame(api) {
+  const {
+    setLegend, setBackground, setMap, setSolids, setPushables,
+    onInput, afterInput, getFirst, getAll, getTile, tilesWith,
+    addSprite, clearTile, addText, clearText, playTune,
+    bitmap, map, tune, color, width, height
+  } = api;
+  
 /*
 
 @title: Past the Patrol
@@ -5,7 +13,6 @@
 @author: Nivedh Govil
 
 @description: You are a thief, and 4 guards are chasing you. Reach the door to escape them. 
-
 
 */
 
