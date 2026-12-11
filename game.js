@@ -338,7 +338,7 @@ h...
         steps = 3;                   
       }
     }
-  }, 500);                          
+  }, 400);                          
 
   setInterval(() => {
     if (currentlevel !== 1) return;  
@@ -356,7 +356,7 @@ h...
         steps2 = 3;                   
       }
     }
-  }, 450);                          
+  }, 350);                          
 
   setInterval(() => {                 
     if (currentlevel !== 1) return;    
@@ -368,7 +368,7 @@ h...
       dir3 = -dir3;                    
       steps3 = 3;                      
     }
-  }, 450);                            
+  }, 200);                            
 
   setInterval(() => {                 
     if (currentlevel !== 1) return;    
@@ -380,7 +380,7 @@ h...
       dir4 = -dir4;                    
       steps4 = 3;                      
     }
-  }, 300);                             
+  }, 160);                             
 
   setInterval(() => { 
     if (currentlevel !== 1) return; 
