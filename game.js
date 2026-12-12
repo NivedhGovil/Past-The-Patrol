@@ -21,25 +21,25 @@ export function initGame(api) {
   let musicPlaying = true;
 
   // Guard movement state variables defined before resetGuards
+  // Each guard walks in its direction until it reaches the edge of the map,
+  // then turns around, so it covers every column of its row at any map width.
   let dir = 1;          
-  let steps = 2;      
-  let firstStretch = true;  
-
   let dir2 = 1;          
-  let steps2 = 1;     
-  let firstStretch2 = true;  
-
   let dir3 = 1;    
-  let steps3 = 3;  
-
   let dir4 = -1;   
-  let steps4 = 3;  
 
   function resetGuards() {                    
-    dir = 1; steps = 2; firstStretch = true;   
-    dir2 = 1; steps2 = 1; firstStretch2 = true; 
-    dir3 = 1; steps3 = 3;                      
-    dir4 = -1; steps4 = 3;                     
+    dir = 1;   
+    dir2 = 1; 
+    dir3 = 1;                      
+    dir4 = -1;                     
+  }
+
+  function patrol(guard, d) {
+    const next = guard.x + d;
+    if (next < 0 || next > width() - 1) d = -d;
+    guard.x += d;
+    return d;
   }
 
   onInput("w", () => {
@@ -326,60 +326,28 @@ const levels = [
     if (currentlevel !== 1) return;  
     const f = getFirst(guard1);      
     if (!f) return;                  
-    f.x += dir;                      
-    steps -= 1;                      
-    if (steps === 0) {              
-      if (firstStretch) {
-        firstStretch = false;        
-        dir = -1;                    
-        steps = 3;                   
-      } else {
-        dir = -dir;                  
-        steps = 3;                   
-      }
-    }
+    dir = patrol(f, dir);
   }, 400);                          
 
   setInterval(() => {
     if (currentlevel !== 1) return;  
     const g = getFirst(guard2);      
     if (!g) return;                  
-    g.x += dir2;                     
-    steps2 -= 1;                      
-    if (steps2 === 0) {              
-      if (firstStretch2) {
-        firstStretch2 = false;        
-        dir2 = -1;                    
-        steps2 = 3;                   
-      } else {
-        dir2 = -dir2;                  
-        steps2 = 3;                   
-      }
-    }
+    dir2 = patrol(g, dir2);
   }, 350);                          
 
   setInterval(() => {                 
     if (currentlevel !== 1) return;    
     const h = getFirst(guard3);        
     if (!h) return;                    
-    h.x += dir3;                       
-    steps3 -= 1;                       
-    if (steps3 === 0) {               
-      dir3 = -dir3;                    
-      steps3 = 3;                      
-    }
+    dir3 = patrol(h, dir3);
   }, 200);                            
 
   setInterval(() => {                 
     if (currentlevel !== 1) return;    
     const k = getFirst(guard4);        
     if (!k) return;                    
-    k.x += dir4;                       
-    steps4 -= 1;                       
-    if (steps4 === 0) {               
-      dir4 = -dir4;                    
-      steps4 = 3;                      
-    }
+    dir4 = patrol(k, dir4);
   }, 160);                             
 
   setInterval(() => { 
