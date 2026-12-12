@@ -327,28 +327,28 @@ const levels = [
     const f = getFirst(guard1);      
     if (!f) return;                  
     dir = patrol(f, dir);
-  }, 400);                          
+  }, 100);                          
 
   setInterval(() => {
     if (currentlevel !== 1) return;  
     const g = getFirst(guard2);      
     if (!g) return;                  
     dir2 = patrol(g, dir2);
-  }, 350);                          
+  }, 100);                          
 
   setInterval(() => {                 
     if (currentlevel !== 1) return;    
     const h = getFirst(guard3);        
     if (!h) return;                    
     dir3 = patrol(h, dir3);
-  }, 200);                            
+  }, 100);                            
 
   setInterval(() => {                 
     if (currentlevel !== 1) return;    
     const k = getFirst(guard4);        
     if (!k) return;                    
     dir4 = patrol(k, dir4);
-  }, 160);                             
+  }, 100);                             
 
   setInterval(() => { 
     if (currentlevel !== 1) return; 
