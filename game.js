@@ -11,6 +11,9 @@ export function initGame(api) {
   const guard2 = "g";
   const guard3 = "h";
   const guard4 = "k";
+  const guard5 = "v";
+  const guard6 = "z";
+  const guard7 = "y";
 
   const door = "d";
   const startbackground = "b";
@@ -27,6 +30,9 @@ export function initGame(api) {
   let dir2 = 1;          
   let dir3 = 1;    
   let dir4 = -1;   
+  let dir5 = -1;  
+  let dir6 = -1;  
+  let dir7 = -1;  
 
   function resetGuards() {                    
     dir = 1;   
@@ -94,7 +100,8 @@ const levels = [
 ....g.....
 .....k....
 ...h......
-....d.....` , 
+....d.....
+..v.......` , 
     map`
 ................
 ................
@@ -348,7 +355,16 @@ const levels = [
     const k = getFirst(guard4);        
     if (!k) return;                    
     dir4 = patrol(k, dir4);
-  }, 100);                             
+  }, 100);  
+
+    setInterval(() => {                 
+    if (currentlevel !== 1) return;    
+    const v = getFirst(guard5);        
+    if (!v) return;                    
+    dir5 = patrol(v, dir5);
+  }, 100);                            
+
+  
 
   setInterval(() => { 
     if (currentlevel !== 1) return; 
