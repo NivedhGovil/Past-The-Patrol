@@ -39,6 +39,7 @@ export function initGame(api) {
     dir2 = 1; 
     dir3 = 1;                      
     dir4 = -1;                     
+    dir5 = -1;
   }
 
   function patrol(guard, d) {
@@ -249,6 +250,23 @@ const levels = [
 2222222222222222
 2222222222222222
 2222222222222222
+2222222222222222`],
+    [guard5, bitmap`
+2222222222222222
+2222222222222222
+2222222252222222
+2222222525222222
+2222222252222222
+2222222252222222
+2222222252222222
+2222222525222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
+2222222222222222
 2222222222222222`]
   );
 
@@ -373,7 +391,8 @@ const levels = [
       tilesWith(player, guard1).length > 0 || 
       tilesWith(player, guard2).length > 0 || 
       tilesWith(player, guard3).length > 0 ||
-      tilesWith(player, guard4).length > 0;
+      tilesWith(player, guard4).length > 0 ||
+      tilesWith(player, guard5).length > 0;
 
     if (guardcaught) {
       setMap(levels[2]);
