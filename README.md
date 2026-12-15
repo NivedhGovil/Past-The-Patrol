@@ -8,6 +8,7 @@ You are a sneaky thief, and **4 guards are chasing you**. Dodge their patrols, s
 
 ## How to Play
 * **Controls:** Use the directional keys to move your character.
+
 * **Objective:** Avoid the guards patrolling the area and navigate your way safely to the exit door.
 
 ---
